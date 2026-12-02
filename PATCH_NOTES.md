@@ -22,7 +22,7 @@
 - The author now shows as **DTM Mods, PropaineX** in the mod list.
 
 ## 1.4.1.1 (2026-11-13) - Shop description up to date
-- The shop description and changelog match the current machine: ring-roller and spiral drums, Brandt blue with colour options.
+- The shop description and changelog match the current machine: ring-roller and spiral drums, Brandt blue with color options.
 - First release on GitHub.
 
 ## 1.4.1.0 (2026-11-10) - New icon and shop image
@@ -36,15 +36,15 @@
 - Untested in game.
 
 ## 1.3.0.0 (2026-11-10) - Spiral drums for the Grass roller
-- Grass roller now has its own drums with a raised weld bead spiralling the full length (1.80 m per turn), same size as the original drums, rounded ends.
+- Grass roller now has its own drums with a raised weld bead spiraling the full length (1.80 m per turn), same size as the original drums, rounded ends.
 - Land roller and Mulcher unchanged.
 - Untested in game.
 
-## 1.2.1.0 (2026-10-31) - Frame colour fix
-- Fixed Main colour not changing the frame in the shop (rims already worked).
+## 1.2.1.0 (2026-10-31) - Frame color fix
+- Fixed Main color not changing the frame in the shop (rims already worked).
 
 ## 1.2.0.0 (2026-10-31) - Paint options
-- Main colour and Rim colour options in the shop for all three versions, full colour palette, no extra cost. Default is the original Brandt blue.
+- Main color and Rim color options in the shop for all three versions, full color palette, no extra cost. Default is the original Brandt blue.
 
 ## 1.1.x (2026-10-31) - Mulcher drum fixes
 - Fixes to make the mulcher drums show, fit and turn correctly and hide the smooth original drums; original work sound restored.

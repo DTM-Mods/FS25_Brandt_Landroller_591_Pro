@@ -29,7 +29,7 @@ Farming Simulator 25 mod by PropaineX. The base-game Brandt LandRoller 591A as a
 - **Grass roller**: spiral weld-bead drums, grassland rolling.
 - **Mulcher**: bladed drums, mulches while driving unfolded.
 
-All versions: Main colour and Rim colour options (default Brandt blue), no surcharge. Working width 27.7 m, 275 hp, 14 km/h, price 115,000.
+All versions: Main color and Rim color options (default Brandt blue), no surcharge. Working width 27.7 m, 275 hp, 14 km/h, price 115,000.
 
 See [PATCH_NOTES.md](PATCH_NOTES.md) for changes. Original vehicle assets: GIANTS Software. Drums and standalone conversion: PropaineX.
 

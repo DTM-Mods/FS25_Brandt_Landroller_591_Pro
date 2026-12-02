@@ -1,0 +1,39 @@
+# Mod package (MOD)
+What modDesc.xml tells the game about the mod and what the built zip contains. The mod adds one vehicle, the
+base-game Brandt LandRoller 591A as a standalone machine, and one small specialization that turns it into a mulcher.
+
+## modDesc
+- **MOD-010** The mod list shows the title "Brandt LandRoller 591A Standalone" and the author "DTM Mods, PropaineX".
+- **MOD-020** modDesc.xml has descVersion 116 (the current game version; GIANTS TestRunner 0.9.24 accepts only 116).
+- **MOD-030** The mod declares multiplayer support (`<multiplayer supported="true">`), so it runs on a dedicated
+  server.
+- **MOD-040** The mod icon is `icon_landRoller591A.dds`: 512x512, DXT1, without mipmaps.
+- **MOD-050** The mod adds exactly one store item, `landRoller591A.xml`.
+- **MOD-060** The mod registers the specialization `selectableMulcher` (class `BrandtSelectableMulcher` from
+  `scripts/BrandtSelectableMulcher.lua`) and the vehicle type `brandtSelectableRoller`: the game's `roller` type
+  (class Vehicle) plus `selectableMulcher`. The vehicle XML uses that type.
+- **MOD-070** The mod has no l10n files and no input bindings: it adds no keys, actions or console commands.
+
+## Description
+- **MOD-100** The English and the German description start with GIANTS' vehicle template, in this order: category,
+  price, required power, working width, working speed.
+- **MOD-110** The template's figures match the store data: English "Rollers", "$115,000", "275 hp", "27.7 m",
+  "14 kph"; German "Walzen", "115.000 €", "275 PS", "27,7 m", "14 km/h".
+- **MOD-120** The English description names the three tool types (Land roller, Grass roller, Mulcher), the main color
+  and rim color options at no extra cost and the default Brandt blue, and says the original vehicle assets are
+  GIANTS Software's.
+- **MOD-130** Both descriptions end with the changelog, newest version first; the first entry is the current
+  version in modDesc.xml.
+- **MOD-140** No modder name (PropaineX, Fennell) appears in the descriptions or in the texts of the vehicle XML;
+  the author field is the only place.
+
+## The zip
+- **MOD-200** The build's zip is named `FS25_Brandt_LandRoller591A.zip` (build.yml `zip-name`), the name players and
+  savegames already know.
+- **MOD-210** The zip leaves out `README.txt` and the six copies of base-game textures (`landRoller591A_normal.dds`,
+  `landRoller591A_vmask.dds`, `landRoller591ADecals_diffuse.dds`, `landRoller591ADecals_normal.dds`,
+  `landRoller591AHoses_vmask.dds`, `rollerEffect01Array.dds`); the i3d and the vehicle XML load those textures from
+  `$data/vehicles/brandt/landRoller591A/`.
+- **MOD-220** Every file the mod's i3d files and the vehicle XML name without `$data` exists in the mod and is
+  shipped: the six drum i3d files, every `.shapes` file an i3d uses, `mulcherDrums_vmask.dds`, the shop image and
+  the specialization's script.

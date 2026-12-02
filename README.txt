@@ -41,12 +41,12 @@ Pre-game code review: source/build_1_1_4_0/review/.
 1.2.0.0: main/rim paint configurations added at no surcharge for all3 tool modes.
 Native color configuration IDs handle save/reload and multiplayer selection; wheel rims use native Wheels support.
 
-1.3.0.0: Grass roller now uses own spiral-bead drums (from scratch, PropaineX): exact native drum size (r 0.5334 m, centre 4.5720 m, wings 5.9434 m,
-native end profile) with a raised 9 mm weld bead spiralling the full length, 1.80 m per wrap. Same swap as Mulcher (StockSkin hidden, spiralCenter/spiralWing shown).
+1.3.0.0: Grass roller now uses own spiral-bead drums (from scratch, PropaineX): exact native drum size (r 0.5334 m, center 4.5720 m, wings 5.9434 m,
+native end profile) with a raised 9 mm weld bead spiraling the full length, 1.80 m per wrap. Same swap as Mulcher (StockSkin hidden, spiralCenter/spiralWing shown).
 Land roller and Mulcher unchanged. Source: Library/_SpiralBeadDrum, source/build_1_3_0_0. In-game look/alignment still requires game verification.
 
 1.4.0.0: Land roller (FIELD) now uses own black ring-roller drums (from scratch, PropaineX; Library/_RingRollerDrum): strictly alternating
-fat finned rings and skinny toothed rings (centre 17+16, wings 22+21), tooth tips at the native drum radius 0.5334 m, native lengths and axle stubs.
+fat finned rings and skinny toothed rings (center 17+16, wings 22+21), tooth tips at the native drum radius 0.5334 m, native lengths and axle stubs.
 Same swap as Grass/Mulcher (StockSkin hidden, ringCenter/ringWing shown). Grass roller and Mulcher unchanged. In-game look still requires game verification.
 
 1.4.1.0: new mod icon + store image showing all three shop versions: Land roller (blue, ring drums), Grass roller (green, spiral drums), Mulcher (orange). Store image has a clear background.

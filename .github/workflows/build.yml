@@ -28,3 +28,5 @@ jobs:
       test-tag: ${{ inputs.test-tag || '' }}
       # Settings for this mod (see DTM-Mods/.github ci/README.md):
       zip-name: FS25_Brandt_LandRoller591A   # the name players already have; savegames know the mod by it
+      test-command: python tests/run_all.py  # offline tests: XML data and the script (lupa)
+      spec-check: strict                     # docs/specs: every requirement needs a test or [manual]

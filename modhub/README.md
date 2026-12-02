@@ -43,7 +43,7 @@ Working speed: 14 kph
 
 Brandt LandRoller 591A with Land roller, Grass roller and Mulcher shop configurations.
 Land roller: black ring-roller drums (finned and toothed rings). Grass roller: spiral weld-bead drums. Mulcher: five black bladed drums with silver bolts, mulches while driving unfolded.
-Main colour and Rim colour options for all three (default Brandt blue), no extra cost.
+Main color and Rim color options for all three (default Brandt blue), no extra cost.
 Original vehicle assets: GIANTS Software.
 ```
 
