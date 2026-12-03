@@ -120,7 +120,7 @@ def test_static():
     mats = {m.get("materialId"): m.get("name") for m in i3d.iter("Material")}
     slot1 = shape[0].get("materialIds").split(",")[1] if shape else None
     check(slot1 is not None and mats.get(slot1) == "landRoller591A_metalPainted_mat6_mat",
-          "MULCH-400 slot 1 of landRoller591A_vis is the frame paint landRoller591A_metalPainted_mat6_mat")
+          "MULCH-400 CFG-210 slot 1 of landRoller591A_vis is the frame paint landRoller591A_metalPainted_mat6_mat")
     mapping = [m for m in veh.iter("i3dMapping") if m.get("id") == "landRoller591A_vis"]
     check(len(mapping) == 1, "MULCH-400 landRoller591A_vis has an i3d mapping the script can find")
 

@@ -26,6 +26,8 @@ base-game Brandt LandRoller 591A as a standalone machine, and one small speciali
   version in modDesc.xml.
 - **MOD-140** No modder name (PropaineX, Fennell) appears in the descriptions or in the texts of the vehicle XML;
   the author field is the only place.
+- **MOD-150** README.md states the same figures as the store data (working width 27.7 m, 275 hp, 14 km/h, price
+  115,000), and modhub/README.md's English and German descriptions are modDesc's descriptions without the changelog.
 
 ## The zip
 - **MOD-200** The build's zip is named `FS25_Brandt_LandRoller591A.zip` (build.yml `zip-name`), the name players and

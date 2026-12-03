@@ -434,6 +434,86 @@ def test_wear():
           "VEH-600 dirt 90, wash 1, x6, x2")
 
 
+def test_body_extras():
+    bends = VEH.findall("foliageBending/bendingNode")
+    check(len(bends) == 6 and [b.get("node") for b in bends] == [None, None, "armLeft01", "armLeft02", "armRight01",
+                                                                  "armRight02"],
+          "VEH-060 six foliage bending areas: two on the main frame, one on each arm")
+    sa = VEH.find("attachable/steeringAxleAngleScale")
+    check(sa is not None and sa.get("backwards") == "true" and sa.get("speedDependent") == "false",
+          "VEH-140 steering axle angle scale also backwards, not speed dependent")
+    active = VEH.findall("attachable/sounds/active")
+    check(len(active) == 1 and active[0].get("file") == "$data/sounds/tools/cultivator/generalRattle_01.wav",
+          "VEH-150 the attached rattle is the game's generalRattle_01.wav")
+    vol = active[0].find("volume") if active else None
+    speed = [(m.get("value"), m.get("modifiedValue")) for m in vol.findall("modifier") if m.get("type") == "SPEED"] \
+        if vol is not None else []
+    check(speed == [("0.0", "0.0"), ("2.0", "1.0"), ("40.0", "1.0")],
+          "VEH-150 the rattle is silent at a standstill and at full volume from 2 km/h")
+    susp = [m for m in vol.findall("modifier") if m.get("type") == "WHEEL_SUSPENSION"] if vol is not None else []
+    check(len(susp) == 9 and max(float(m.get("modifiedValue")) for m in susp) == 0.25,
+          "VEH-150 the rattle gets louder with wheel suspension travel")
+    check(vol is not None and vol.get("indoor") == "0.7" and vol.get("outdoor") == "0.9",
+          "VEH-150 the rattle is quieter in the cab (0.7) than outside (0.9)")
+    hubs = VEH.findall("wheels/hubs/hub")
+    check(len(hubs) == 6 and all(h.get("filename") == "$data/shared/wheels/hubs/hub_n10_5.xml"
+                                 and h.get("scale") == "0.22 0.22 0.22" for h in hubs),
+          "VEH-230 six hubs hub_n10_5.xml at scale 0.22")
+    check([h.get("linkNode") for h in hubs] == ["armWheelsMiddleWheelLeft", "armWheelsMiddleWheelRight",
+                                                 "armWheelsMiddleWheelLeftHubNode", "armWheelsMiddleWheelRightHubNode",
+                                                 "armLeft02WheelArmWheel", "armRight02WheelArmWheel"],
+          "VEH-230 two hubs on each twin middle wheel, one on each wing-arm wheel")
+    grn = VEH.findall("groundReferenceNodes/groundReferenceNode")
+    check(len(grn) == 1 and grn[0].attrib == {"node": "groundReferenceNode", "forceFactor": "1", "threshold": "0.1",
+                                              "onlyActiveWhenLowered": "false"},
+          "VEH-330 one ground reference node: threshold 0.1, force factor 1, lowered or not")
+    areas = VEH.findall("workAreas/workArea")
+    check(len(areas) == 4 and all(a.find("groundReferenceNode") is not None
+                                  and a.find("groundReferenceNode").get("index") == "1" for a in areas),
+          "VEH-330 every work area uses ground reference node 1")
+    tools = VEH.findall("cylindered/movingTools/movingTool")
+    joints = sorted(int(t.find("componentJoint").get("index")) for t in tools if t.find("componentJoint") is not None)
+    check(joints == [1, 2, 3, 4, 5], "VEH-420 the five component joints are moving tools")
+    punches = [p.get("node") for p in VEH.iter("movingPart") if p.find("translatingPart") is not None]
+    check(sorted(punches) == sorted(["armWheelsMiddleHydraulic", "armLeft02WheelArmHydraulic",
+                                     "armRight02WheelArmHydraulic", "drawbarHydraulic", "armLeft02AlignArm",
+                                     "armRight02AlignArm", "armLeft02SteeringHydraulic", "armRight02SteeringHydraulic",
+                                     "armLeftAlignArmLockHydraulic", "armRightAlignArmLockHydraulic"]),
+          "VEH-420 ten hydraulic cylinders extend with their parts")
+    deps = {d.get("name"): (d.get("minValue"), d.get("maxValue"), d.get("invert")) for d in VEH.iter("dependentAnimation")}
+    check(deps == {"armLeftHoses": ("0", "135", "false"), "armRightHoses": ("-135", "0", "true")},
+          "VEH-420 the wing-arm hoses follow the arms' swing")
+    names = {a.get("name") for a in VEH.iter("animation")}
+    check({"armLeftHoses", "armRightHoses"} <= names, "VEH-420 the hose animations exist")
+
+
+def test_ai_turning():
+    ai = VEH.find("ai")
+    tr = ai.find("turningRadiusLimitation")
+    check(tr is not None and tr.get("rotationJointNode") == "attacherJoint" and tr.get("wheelIndices") == "1 2",
+          "VEH-510 the turning radius is limited by wheels 1 and 2 around the hitch")
+    wheels = VEH.findall("wheels/wheelConfigurations/wheelConfiguration/wheels/wheel")
+    check([w.find("physics").get("repr") for w in wheels[:2]] == ["armWheelsMiddleWheelLeft", "armWheelsMiddleWheelRight"],
+          "VEH-510 wheels 1 and 2 are the middle transport wheels")
+    rev = ai.find("toolReverserDirectionNode")
+    check(rev is not None and rev.get("node") == "aiBackMarker", "VEH-510 the tool reverses by the back marker")
+
+
+def test_docs_figures():
+    readme = read("README.md")
+    m = re.search(r"Working width ([\d.]+) m, (\d+) hp, (\d+) km/h, price ([\d,]+)\.", readme)
+    check(m is not None and m.groups() == (STORE.findtext("specs/workingWidth"), STORE.findtext("specs/neededPower"),
+                                           VEH.find("base/speedLimit").get("value"),
+                                           "{:,}".format(int(STORE.findtext("price")))),
+          "MOD-150 README.md states the store data's width, power, speed and price")
+    hub = read("modhub/README.md")
+    for lang, title in (("en", "Description English"), ("de", "Description German")):
+        block = re.search(r"## " + title + r"\n```text\n(.*?)\n```", hub, re.S)
+        desc = MD.find("description/" + lang).text.split("Changelog")[0].strip()
+        check(block is not None and block.group(1).strip() == desc,
+              "MOD-150 modhub/README.md's %s description is modDesc's without the changelog" % lang)
+
+
 NODE_ATTRS = {"node", "linkNode", "repr", "startNode", "widthNode", "heightNode", "rootNode", "forceNode", "adapterNode",
               "leftNode", "rightNode", "backNode", "jointNode", "rotationJointNode", "referencePoint", "referenceFrame",
               "localReferencePoint", "wheelNodes"}
