@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Brandt LandRoller 591A Standalone |
 | Title German | Brandt LandRoller 591A Standalone |
 | Title French | Brandt LandRoller 591A Standalone |
-| Version | `1` `4` `1` `2` |
+| Version | `1` `4` `1` `7` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Brandt |
 | Category 1 | Yield Improvements > Rollers |
@@ -43,7 +43,7 @@ Working speed: 14 kph
 
 Brandt LandRoller 591A with Land roller, Grass roller and Mulcher shop configurations.
 Land roller: black ring-roller drums (finned and toothed rings). Grass roller: spiral weld-bead drums. Mulcher: five black bladed drums with silver bolts, mulches while driving unfolded.
-Main color and Rim color options for all three (default Brandt blue), no extra cost.
+Main color (default Brandt blue) and Rim color (default: original rim finish) options for all three, no extra cost.
 Original vehicle assets: GIANTS Software.
 ```
 
@@ -57,7 +57,7 @@ Arbeitsgeschwindigkeit: 14 km/h
 
 Brandt LandRoller 591A mit Ackerwalze, Gruenlandwalze und Mulcher als Shop-Konfiguration.
 Ackerwalze: schwarze Ringwalzen (Rippen- und Zahnringe). Gruenlandwalze: Walzen mit spiralfoermiger Schweissraupe. Mulcher: fuenf schwarze Messerwalzen mit silbernen Schrauben, mulcht ausgeklappt waehrend der Fahrt.
-Haupt- und Felgenfarbe fuer alle drei waehlbar (Standard Brandt-Blau), ohne Aufpreis.
+Haupt- und Felgenfarbe fuer alle drei waehlbar (Hauptfarbe standardmaessig Brandt-Blau, Felgen im Originalfinish), ohne Aufpreis.
 Originalfahrzeug: GIANTS Software.
 ```
 
@@ -71,7 +71,7 @@ Vitesse de travail : 14 km/h
 
 Brandt LandRoller 591A avec les configurations de boutique Rouleau de champ, Rouleau de prairie et Broyeur.
 Rouleau de champ : rouleaux à anneaux noirs (anneaux à ailettes et anneaux dentés). Rouleau de prairie : rouleaux avec cordon de soudure en spirale. Broyeur : cinq rouleaux noirs à lames avec boulons argentés, broie en roulant déplié.
-Couleur principale et couleur des jantes au choix pour les trois (bleu Brandt par défaut), sans supplément.
+Couleur principale (bleu Brandt par défaut) et couleur des jantes (finition d'origine par défaut) au choix pour les trois, sans supplément.
 Modèle d'origine : GIANTS Software.
 ```
 
@@ -81,7 +81,6 @@ Upload the 5 images in [`screenshots/`](screenshots/) (1600x900, unedited in-gam
 
 ## Before uploading
 
-- The zip would contain 7 unchanged copies of GIANTS base-game files (about 29 MB): `landRoller591A.i3d.shapes` and the textures `landRoller591A_normal.dds`, `landRoller591A_vmask.dds`, `landRoller591ADecals_diffuse.dds`, `landRoller591ADecals_normal.dds`, `landRoller591AHoses_vmask.dds` and `rollerEffect01Array.dds` (checked: same SHA-256 as the game's). The six textures are not even used (the i3d and XML load them from `$data`), so they can be removed; ModHub does not accept redistributed game files, so the base `.shapes` copy needs a decision too.
-- `README.txt` (old developer build notes from 1.2.0.0) goes into the zip, because `.txt` counts as a game file. Leave it out (delete it or add it to `.modignore`).
+- The zip still contains one unchanged copy of a GIANTS base-game file: `landRoller591A.i3d.shapes` (checked: same SHA-256 as the game's). ModHub does not accept redistributed game files, so it needs a decision. (Since 1.4.1.3 the six copied game textures and `README.txt` are left out of the zip by `.modignore`; the i3d and XML load the textures from `$data`.)
 - The mod's own texts are English only: the shop name, "Tool type", "Land roller", "Grass roller", "Mulcher", "Schouten orange" and "Brandt blue" have no translations, modDesc.xml has no French description, and its German description writes ae/oe/ue instead of umlauts.
 - The model is heavy: `ringDrums.i3d.shapes` alone is 43 MB (about 86 MB unpacked in total); ModHub testing looks at size and performance.

@@ -133,6 +133,13 @@ do
     local g3, c3 = super("game")
     check(M.getIsWorkAreaActive(v, g3, area(WorkAreaType.ROLLER)) == "game" and c3.n == 1,
         "MULCH-120 only mulcher work areas wait for the start activation time")
+    -- no start activation time at all: not held back, no error (pcall only here in the test)
+    v.spec_roller.startActivationTime = nil
+    local g4, c4 = super("game")
+    local ok, res = pcall(M.getIsWorkAreaActive, v, g4, wa)
+    check(ok, "MULCH-121 a missing start activation time causes no error (" .. tostring(res) .. ")")
+    check(ok and res == "game" and c4.n == 1,
+        "MULCH-121 a missing start activation time doesn't hold the work area back: the game's checks decide")
 end
 
 -- ------------------------------------------------------------------------------------------- mulching

@@ -20,14 +20,19 @@ base-game Brandt LandRoller 591A as a standalone machine, and one small speciali
 - **MOD-110** The template's figures match the store data: English "Rollers", "$115,000", "275 hp", "27.7 m",
   "14 kph"; German "Walzen", "115.000 €", "275 PS", "27,7 m", "14 km/h".
 - **MOD-120** The English description names the three tool types (Land roller, Grass roller, Mulcher), the main color
-  and rim color options at no extra cost and the default Brandt blue, and says the original vehicle assets are
-  GIANTS Software's.
+  and rim color options at no extra cost, the main color's default Brandt blue and the rims' default original rim
+  finish (not Brandt blue), and says the original vehicle assets are GIANTS Software's. README.md says the same
+  defaults.
 - **MOD-130** Both descriptions end with the changelog, newest version first; the first entry is the current
   version in modDesc.xml.
+- **MOD-131** The English and the German changelog list the same versions (up to 1.4.1.6 the German one left out
+  1.1.4.0, 1.1.3.0 and 1.1.2.0).
 - **MOD-140** No modder name (PropaineX, Fennell) appears in the descriptions or in the texts of the vehicle XML;
   the author field is the only place.
 - **MOD-150** README.md states the same figures as the store data (working width 27.7 m, 275 hp, 14 km/h, price
   115,000), and modhub/README.md's English and German descriptions are modDesc's descriptions without the changelog.
+- **MOD-160** README.md's version badge and modhub/README.md's Version field show the version in modDesc.xml (up to
+  1.4.1.6 they still showed 1.4.1.0 and 1.4.1.2).
 
 ## The zip
 - **MOD-200** The build's zip is named `FS25_Brandt_LandRoller591A.zip` (build.yml `zip-name`), the name players and

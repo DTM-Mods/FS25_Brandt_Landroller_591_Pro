@@ -17,6 +17,8 @@ In the Land roller and Grass roller tool types the game's roller does everything
 - **MULCH-110** A work area that fails to load, or that isn't a roller area, stays as the game loaded it.
 - **MULCH-120** In Mulcher mode a mulcher work area is inactive while the roller's start activation time is still
   ahead of the mission time; after that the game's checks (ground contact, lowered, folding) decide.
+- **MULCH-121** A roller without a start activation time (nil) doesn't hold the mulcher work area back and causes no
+  error: the game's checks decide (up to 1.4.1.6 the missing time was compared and would have been a script error).
 
 ## Mulching
 - **MULCH-200** Working a mulcher area erases the tire tracks in the area spanned by its start, width and height

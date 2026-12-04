@@ -4,6 +4,12 @@
 
 # Brandt LandRoller 591A Standalone - Patch notes
 
+## 1.4.1.7
+
+- Fixed: Mulcher - no script error when the roller has no start time yet while the mulcher checks whether it may work.
+- Description and README: the rims default to the original rim finish; only the main color defaults to Brandt blue.
+- The German changelog in the mod description now also lists 1.1.4.0, 1.1.3.0 and 1.1.2.0.
+
 ## 1.4.1.6
 
 - Fixed: Mulcher - starting the AI helper no longer stops with a script error when a fruit type has no mulched or cut state, or when the weed system returns no mulcher replacements.

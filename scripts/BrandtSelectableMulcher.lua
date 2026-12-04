@@ -51,7 +51,7 @@ end
 function BrandtSelectableMulcher:getIsWorkAreaActive(superFunc, workArea)
     if isMulcher(self) and workArea.type == WorkAreaType.MULCHER then
         local spec = self.spec_roller
-        if spec.startActivationTime > g_currentMission.time then
+        if spec ~= nil and spec.startActivationTime ~= nil and spec.startActivationTime > g_currentMission.time then
             return false
         end
     end

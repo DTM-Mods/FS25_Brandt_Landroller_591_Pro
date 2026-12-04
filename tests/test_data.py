@@ -130,9 +130,15 @@ def test_description():
     check(STORE.findtext("category") == "rollers" and price == 115000 and power == 275 and width == "27.7"
           and speed == "14", "MOD-110 the store data behind the template: rollers, 115000, 275, 27.7, 14")
     body = d_en.split("Changelog")[0]
-    for words in ("Land roller", "Grass roller", "Mulcher", "Main color", "Rim color", "default Brandt blue",
-                  "no extra cost", "Original vehicle assets: GIANTS Software"):
+    for words in ("Land roller", "Grass roller", "Mulcher", "Main color (default Brandt blue)",
+                  "Rim color (default: original rim finish)", "no extra cost", "Original vehicle assets: GIANTS Software"):
         check(words in body, "MOD-120 the English description says '%s'" % words)
+    readme = read("README.md")
+    check("Main color (default Brandt blue)" in readme and "Rim color (default: original rim finish)" in readme,
+          "MOD-120 README.md gives the main color's and the rims' own defaults")
+    check("(default Brandt blue)" not in body.replace("Main color (default Brandt blue)", "")
+          and "(default Brandt blue)" not in readme.replace("Main color (default Brandt blue)", ""),
+          "MOD-120 Brandt blue is named only as the main color's default, not the rims'")
     version = MD.findtext("version")
     for lang, text in (("en", d_en), ("de", d_de)):
         versions = re.findall(r"^Changelog ([\d.]+):", text, re.M)
@@ -140,6 +146,11 @@ def test_description():
         keys = [tuple(int(x) for x in v.split(".")) for v in versions]
         check(keys == sorted(keys, reverse=True), "MOD-130 %s changelog is newest first" % lang)
         check(text.strip().split("\n\n")[-1].startswith("Changelog"), "MOD-130 %s changelog is at the end" % lang)
+    en_versions = re.findall(r"^Changelog ([\d.]+):", d_en, re.M)
+    de_versions = re.findall(r"^Changelog ([\d.]+):", d_de, re.M)
+    check(en_versions and en_versions == de_versions,
+          "MOD-131 the English and German changelogs list the same versions (only en: %s, only de: %s)"
+          % (sorted(set(en_versions) - set(de_versions)), sorted(set(de_versions) - set(en_versions))))
 
 
 def test_no_modder_names():
@@ -512,6 +523,13 @@ def test_docs_figures():
         desc = MD.find("description/" + lang).text.split("Changelog")[0].strip()
         check(block is not None and block.group(1).strip() == desc,
               "MOD-150 modhub/README.md's %s description is modDesc's without the changelog" % lang)
+    version = MD.findtext("version")
+    badge = re.search(r'badge/version-([\d.]+)-[0-9A-Fa-f]+" alt="Version ([\d.]+)"', readme)
+    check(badge is not None and badge.groups() == (version, version),
+          "MOD-160 README.md's version badge shows modDesc's version %s" % version)
+    field = re.search(r"^\| Version \| (.*) \|$", hub, re.M)
+    check(field is not None and field.group(1) == " ".join("`%s`" % p for p in version.split(".")),
+          "MOD-160 modhub/README.md's Version field shows modDesc's version %s" % version)
 
 
 NODE_ATTRS = {"node", "linkNode", "repr", "startNode", "widthNode", "heightNode", "rootNode", "forceNode", "adapterNode",
