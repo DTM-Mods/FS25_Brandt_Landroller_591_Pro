@@ -64,12 +64,13 @@ function BrandtSelectableMulcher:processBrandtMulcherArea(workArea, dt)
     local xw, _, zw = getWorldTranslation(workArea.width)
     local xh, _, zh = getWorldTranslation(workArea.height)
     FSDensityMapUtil.eraseTireTrack(xs, zs, xw, zw, xh, zh)
+    -- MULCH-230/231: also beyond the update radius, so a far roller's sound and effects follow its speed
+    self.spec_roller.isWorking = self:getLastSpeed() > 0.5
     if not self.isServer and self.currentUpdateDistance > Mulcher.CLIENT_DM_UPDATE_RADIUS then
         return 0, 0
     end
     -- Same density-map operation used by the native passive mulcherRoll type.
     local workedArea, totalArea = FSDensityMapUtil.updateMulcherArea(xs, zs, xw, zw, xh, zh)
-    self.spec_roller.isWorking = self:getLastSpeed() > 0.5
     return workedArea, totalArea
 end
 

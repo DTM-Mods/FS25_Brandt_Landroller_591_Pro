@@ -29,6 +29,8 @@ In the Land roller and Grass roller tool types the game's roller does everything
 - **MULCH-220** On a client farther away than that radius it leaves the ground alone and returns 0, 0.
 - **MULCH-230** After mulching, the roller counts as working (its work sound and effects) only while the vehicle
   moves faster than 0.5 km/h (`getLastSpeed`).
+- **MULCH-231** On a client beyond the update radius (MULCH-220) the working flag follows the speed the same way, so
+  a far roller's work sound and effects don't keep the state they had when it left the radius.
 - **MULCH-240** Driving the Mulcher unfolded over a field mulches the stubble and plays the roller's work sound. [manual]
 
 ## AI helper

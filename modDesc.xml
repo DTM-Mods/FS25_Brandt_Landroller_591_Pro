@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.4.1.7</version>
+    <version>1.4.1.8</version>
     <title>
         <en>Brandt LandRoller 591A Standalone</en>
     </title>
@@ -16,6 +16,9 @@ Brandt LandRoller 591A with Land roller, Grass roller and Mulcher shop configura
 Land roller: black ring-roller drums (finned and toothed rings). Grass roller: spiral weld-bead drums. Mulcher: five black bladed drums with silver bolts, mulches while driving unfolded.
 Main color (default Brandt blue) and Rim color (default: original rim finish) options for all three, no extra cost.
 Original vehicle assets: GIANTS Software.
+
+Changelog 1.4.1.8:
+- Mulcher: a roller far away from you (beyond the game's update range) now starts and stops its work sound and effects with its speed instead of keeping the last state.
 
 Changelog 1.4.1.7:
 - Mulcher: no script error when the roller has no start time yet while the mulcher checks whether it may work.
@@ -78,6 +81,9 @@ Brandt LandRoller 591A mit Ackerwalze, Gruenlandwalze und Mulcher als Shop-Konfi
 Ackerwalze: schwarze Ringwalzen (Rippen- und Zahnringe). Gruenlandwalze: Walzen mit spiralfoermiger Schweissraupe. Mulcher: fuenf schwarze Messerwalzen mit silbernen Schrauben, mulcht ausgeklappt waehrend der Fahrt.
 Haupt- und Felgenfarbe fuer alle drei waehlbar (Hauptfarbe standardmaessig Brandt-Blau, Felgen im Originalfinish), ohne Aufpreis.
 Originalfahrzeug: GIANTS Software.
+
+Changelog 1.4.1.8:
+- Mulcher: Eine weit entfernte Walze (ausserhalb der Aktualisierungsreichweite des Spiels) startet und stoppt Arbeitsgeraeusch und Effekte jetzt mit ihrer Geschwindigkeit, statt den letzten Zustand zu behalten.
 
 Changelog 1.4.1.7:
 - Mulcher: kein Skriptfehler mehr, wenn die Walze beim Pruefen, ob der Mulcher arbeiten darf, noch keine Startzeit hat.

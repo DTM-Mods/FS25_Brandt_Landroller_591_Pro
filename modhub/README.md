@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Brandt LandRoller 591A Standalone |
 | Title German | Brandt LandRoller 591A Standalone |
 | Title French | Brandt LandRoller 591A Standalone |
-| Version | `1` `4` `1` `7` |
+| Version | `1` `4` `1` `8` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Brandt |
 | Category 1 | Yield Improvements > Rollers |

@@ -168,6 +168,11 @@ do
     check(#ERASED == 1, "MULCH-200 a far client still erases the tire tracks")
     check(#MULCHED == 0 and worked == 0 and total == 0,
         "MULCH-220 a client beyond the update radius leaves the ground alone and returns 0, 0")
+    check(far.spec_roller.isWorking == true, "MULCH-231 a far client still counts as working at speed 8")
+    far.spec_roller.isWorking = true
+    far.speed = 0
+    far:processBrandtMulcherArea(area(WorkAreaType.MULCHER), 16)
+    check(far.spec_roller.isWorking == false, "MULCH-231 a far client that stops no longer counts as working")
 
     reset()
     local server_far = vehicle(3, {isServer = true, dist = 10000, speed = 0.6})

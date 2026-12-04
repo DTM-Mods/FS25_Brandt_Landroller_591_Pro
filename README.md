@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Farming%20Simulator-25-2E6B4F" alt="Farming Simulator 25">
-  <img src="https://img.shields.io/badge/version-1.4.1.7-D9A441" alt="Version 1.4.1.7">
+  <img src="https://img.shields.io/badge/version-1.4.1.8-D9A441" alt="Version 1.4.1.8">
   <a href="https://github.com/DTM-Mods"><img src="https://img.shields.io/badge/DTM-Mods-143326" alt="DTM Mods"></a>
 </p>
 

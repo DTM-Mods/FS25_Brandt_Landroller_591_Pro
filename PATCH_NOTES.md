@@ -4,6 +4,11 @@
 
 # Brandt LandRoller 591A Standalone - Patch notes
 
+## 1.4.1.8
+
+- Fixed: Mulcher - a roller beyond the game's update range on your machine now starts and stops its work sound and
+  effects with its speed instead of keeping the last state (MULCH-231).
+
 ## 1.4.1.7
 
 - Fixed: Mulcher - no script error when the roller has no start time yet while the mulcher checks whether it may work.
