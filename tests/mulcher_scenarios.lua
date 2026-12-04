@@ -196,6 +196,20 @@ do
         "MULCH-310 cultivable fruits from state 2 to 15, or to the state before mulched when mulched > cut")
     check(reqs(v) ~= "" and not reqs(v):find("4:"), "MULCH-310 a fruit that doesn't allow cultivation is no target")
     check(#v.req == 3, "MULCH-320 no weed system adds nothing")
+
+    -- a cultivable fruit without a mulched or a cut state: 2..15, no error (pcall only here in the test)
+    reset()
+    g_fruitTypeManager.types = {
+        {index = 1, isCultivationAllowed = true, mulchedState = nil, cutState = 9},
+        {index = 2, isCultivationAllowed = true, mulchedState = 10, cutState = nil},
+        {index = 3, isCultivationAllowed = true},
+        {index = 4, isCultivationAllowed = true, mulchedState = 10, cutState = 9},
+    }
+    local n = vehicle(3)
+    local ok, err = pcall(M.updateRollerAIRequirements, n, super())
+    check(ok, "MULCH-311 a fruit type without mulched or cut state causes no error (" .. tostring(err) .. ")")
+    check(reqs(n) == "1:2:15 2:2:15 3:2:15 4:2:9",
+        "MULCH-311 a fruit type without mulched or cut state is a target from 2 to 15 (" .. reqs(n) .. ")")
 end
 
 do
@@ -224,6 +238,14 @@ do
     local w = vehicle(3)
     M.updateRollerAIRequirements(w, super())
     check(#w.req == 0 and #w.log == 4, "MULCH-320 a weed system without custom replacements adds nothing")
+
+    reset()
+    g_fruitTypeManager.types = {{index = 1, isCultivationAllowed = true, mulchedState = 10, cutState = 9}}
+    g_currentMission.weedSystem = {getMulcherReplacements = function(self) return nil end}
+    local x = vehicle(3)
+    local ok, err = pcall(M.updateRollerAIRequirements, x, super())
+    check(ok, "MULCH-321 a weed system returning no replacements causes no error (" .. tostring(err) .. ")")
+    check(reqs(x) == "1:2:9" and #x.log == 4, "MULCH-321 a weed system returning no replacements adds nothing")
 end
 
 do
@@ -255,6 +277,13 @@ do
     COLOR_MATERIAL = material()
     M.onPostLoad(vehicle(1, {mapping = {nodeId = 66}}), nil)
     check(#APPLIED == 1 and APPLIED[1][1] == 66, "MULCH-410 a table mapping paints its nodeId")
+    reset()
+    COLOR_MATERIAL = material()
+    local ok, err = pcall(M.onPostLoad, vehicle(1, {mapping = {}}), nil)
+    check(ok and #APPLIED == 0, "MULCH-411 a mapping table without nodeId paints nothing (" .. tostring(err) .. ")")
+    for _, a in ipairs(APPLIED) do
+        check(type(a[1]) ~= "table", "MULCH-411 the mapping table itself is never handed to the material as a node")
+    end
 
     reset()
     COLOR_MATERIAL = nil

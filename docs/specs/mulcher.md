@@ -35,8 +35,13 @@ In the Land roller and Grass roller tool types the game's roller does everything
   (`Mulcher.AI_REQUIRED_GROUND_TYPES`) are required.
 - **MULCH-310** Every fruit type that allows cultivation is a target from growth state 2 up to 15, or up to the state
   before its mulched state when the mulched state is above its cut state.
+- **MULCH-311** A fruit type that allows cultivation but has no mulched state or no cut state is a target from
+  growth state 2 up to 15, with no error (up to 1.4.1.5 comparing the missing state stopped the helper's setup with a
+  script error).
 - **MULCH-320** With the game's weed system, every custom mulcher replacement whose fruit type has a terrain data
   plane is a target at each state it replaces; a fruit type without a data plane, or no weed system, adds nothing.
+- **MULCH-321** A weed system that returns no mulcher replacements at all (nil) adds nothing, with no error (up to
+  1.4.1.5 that was a script error).
 - **MULCH-330** On a vehicle without AI requirements (no `clearAITerrainDetailRequiredRange`) it changes nothing.
 
 ## Frame paint
@@ -44,6 +49,8 @@ In the Land roller and Grass roller tool types the game's roller does everything
   from 0) of the shape `landRoller591A_vis`, the frame paint `landRoller591A_metalPainted_mat6_mat`, keeping that
   material's textures; drums, bolts, hoses and rims keep their own finish.
 - **MULCH-410** The i3d mapping of `landRoller591A_vis` may be a table with a `nodeId` or the node itself; both paint.
+- **MULCH-411** A mapping table without a `nodeId` paints nothing and causes no error: the table itself is never
+  handed to the material as a node (up to 1.4.1.5 it was).
 - **MULCH-420** Without a main color material, or without an i3d mapping for `landRoller591A_vis`, nothing is
   painted and no error occurs.
 - **MULCH-430** In the shop and in the field the frame shows the chosen main color. [manual]

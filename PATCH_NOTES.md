@@ -4,6 +4,11 @@
 
 # Brandt LandRoller 591A Standalone - Patch notes
 
+## 1.4.1.6
+
+- Fixed: Mulcher - starting the AI helper no longer stops with a script error when a fruit type has no mulched or cut state, or when the weed system returns no mulcher replacements.
+- Fixed: the frame paint no longer hands an incomplete i3d mapping to the material as a node (it now paints nothing instead of erroring).
+
 ## 1.4.1.5
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).

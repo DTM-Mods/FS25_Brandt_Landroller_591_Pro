@@ -19,7 +19,10 @@ end
 function BrandtSelectableMulcher:onPostLoad(savegame)
     local material = VehicleConfigurationItemColor.getMaterialByColorConfiguration(self, "baseColor")
     local mapping = self.i3dMappings.landRoller591A_vis
-    local node = type(mapping) == "table" and mapping.nodeId or mapping
+    local node = mapping
+    if type(mapping) == "table" then
+        node = mapping.nodeId
+    end
     if material ~= nil and node ~= nil then
         material:applyToMaterial(node, 1, true)
     end
@@ -84,7 +87,8 @@ function BrandtSelectableMulcher:updateRollerAIRequirements(superFunc)
     for _, fruitType in ipairs(g_fruitTypeManager:getFruitTypes()) do
         if fruitType.isCultivationAllowed then
             local maxState = 15
-            if fruitType.mulchedState > fruitType.cutState then
+            if fruitType.mulchedState ~= nil and fruitType.cutState ~= nil
+               and fruitType.mulchedState > fruitType.cutState then
                 maxState = fruitType.mulchedState - 1
             end
             self:addAIFruitRequirement(fruitType.index, 2, maxState)
@@ -93,7 +97,8 @@ function BrandtSelectableMulcher:updateRollerAIRequirements(superFunc)
     local weedSystem = g_currentMission.weedSystem
     if weedSystem ~= nil then
         local replacementData = weedSystem:getMulcherReplacements()
-        for _, data in ipairs(replacementData.custom or {}) do
+        local custom = type(replacementData) == "table" and replacementData.custom or nil
+        for _, data in ipairs(custom or {}) do
             if data.fruitType.terrainDataPlaneId ~= nil then
                 for state, _ in pairs(data.replacements) do
                     self:addAIFruitRequirement(data.fruitType.index, state, state)
